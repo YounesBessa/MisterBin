@@ -37,12 +37,12 @@ class ApiVillesController extends AbstractController
         $this->entityManager = $em;
     }
 
-    #[Route('/cityApi', name: 'cityApi')]
+    #[Route('/getBinByApi', name: 'cityApi')]
     public function index(): Response
     {
         $data = [
             'data' => null,
-            'message' => 'Fuck younes'
+            'message' => 'Route api to get all bin by city'
         ];
         $content = $this->serializer->serialize($data, 'json', ['json_encode_options' => JSON_UNESCAPED_SLASHES]);
 
