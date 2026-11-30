@@ -37,7 +37,9 @@ const Login: React.FC = () => {
     const { value } = event.target;
 
     if (value === comparisonString) {
-      window.location.href='http://127.0.0.1:8000/admincGAJygygzuApWLGGnuRSmyxRxQbRjgQPrvBiXrsEBXzjPSJaqDAGLbGVxfuyVRcT'
+      // NOTE: this is not real authentication, the code is checked client-side and the
+      // EasyAdmin dashboard itself is not protected by the API (see README).
+      window.location.href = `${process.env.REACT_APP_API_PATH}/admincGAJygygzuApWLGGnuRSmyxRxQbRjgQPrvBiXrsEBXzjPSJaqDAGLbGVxfuyVRcT`;
       // setButtonActive(true);
     }else{
       // setButtonActive(false);
@@ -57,7 +59,7 @@ const Login: React.FC = () => {
       </Container>
 
       <Container>
-        <ImgDashboard src="/static/images/dashboard.png" alt="Dashboard" width={1020}/>
+        <ImgDashboard src="/static/images/dashboard.PNG" alt="Dashboard" width={1020}/>
       </Container>
     </Biggcontainer>
   );
