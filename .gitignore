@@ -1,2 +1,13 @@
 node_modules/
 .DS_Store
+
+# Local env, dependencies and OS files
+Thumbs.db
+*.log
+.env.local
+.env.*.local
+.env
+.env.production
+.env.development
+# Symfony commits .env with non-secret defaults; real values go in .env.local
+!api.misterbin/.env
