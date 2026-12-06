@@ -18,3 +18,8 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+  - package-ecosystem: "docker"
+    directories: ["/api.misterbin", "/front.misterbin"]
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5

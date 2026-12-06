@@ -1,0 +1,59 @@
+# Full demo: MariaDB + Symfony API (+ admin) + React front.
+#   cp .env.example .env   # then set APP_SECRET and the passwords
+#   docker compose -f compose.demo.yaml up -d --build
+# Front: http://localhost:4271  ·  API / admin: http://localhost:4270/login (demo@example.com / demo-password)
+# Nightly reset (cron): docker compose -f compose.demo.yaml exec -T api php bin/console app:demo:reset
+name: misterbin-demo
+
+services:
+  db:
+    image: mariadb:11.8
+    environment:
+      MARIADB_DATABASE: misterbin
+      MARIADB_USER: misterbin
+      MARIADB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: ./api.misterbin
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: prod
+      APP_SECRET: ${APP_SECRET:?set APP_SECRET in .env}
+      APP_DEMO: ${APP_DEMO:-1}
+      DATABASE_URL: mysql://misterbin:${DB_PASSWORD}@db:3306/misterbin?serverVersion=11.8.0-MariaDB&charset=utf8mb4
+      CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$}
+      FRONT_URL: ${FRONT_URL:-http://localhost:4271}
+      DEFAULT_URI: ${API_URL:-http://localhost:4270}
+      BINS_SOURCE_URL: ${BINS_SOURCE_URL:-data/toulouse-verre.json}
+      DEMO_ADMIN_EMAIL: ${DEMO_ADMIN_EMAIL:-demo@example.com}
+      DEMO_ADMIN_PASSWORD: ${DEMO_ADMIN_PASSWORD:-demo-password}
+      MAILER_DSN: ${MAILER_DSN:-null://null}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1}
+    ports:
+      - "${API_PORT:-4270}:80"
+    restart: unless-stopped
+
+  front:
+    build:
+      context: ./front.misterbin
+      args:
+        VITE_API_PATH: ${API_URL:-http://localhost:4270}
+        VITE_CITY_NAME: ${CITY_NAME:-Toulouse}
+        VITE_MAP_CENTER: ${MAP_CENTER:-1.4442,43.6045}
+        VITE_MAP_ZOOM: ${MAP_ZOOM:-11}
+    ports:
+      - "${FRONT_PORT:-4271}:80"
+    restart: unless-stopped
+
+volumes:
+  db-data:
