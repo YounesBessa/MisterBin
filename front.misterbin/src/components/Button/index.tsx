@@ -6,10 +6,15 @@ type Props = {
 };
 
 const Button: React.FC<Props> = ({ children }: Props) => {
-  return <Container >{children}</Container>;
+  // Rendered inside a router link, so it is a styled span (no <button> inside <a>).
+  return <Container>{children}</Container>;
 };
 
-const Container = styled.button`
+const Container = styled.span`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   background-color: #008000;
   color: white;
   width: 157px;
@@ -17,8 +22,10 @@ const Container = styled.button`
   outline: none;
   border: 1px solid #008000;
   border-radius: 10px;
-  font-family: "Montserrat-Light";
-  font-size: larger;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.04em;
   cursor: pointer;
   &:hover {
     background-color: white;

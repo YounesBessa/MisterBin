@@ -5,11 +5,16 @@ type Props = {
   children?: ReactNode;
 };
 
-const Button: React.FC<Props> = ({ children }: Props) => {
-  return <Container >{children}</Container>;
+const GreyButton: React.FC<Props> = ({ children }: Props) => {
+  // "Coming soon" label: looks like a button but is not one.
+  return <Container aria-disabled="true">{children}</Container>;
 };
 
-const Container = styled.button`
+const Container = styled.span`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   background-color: grey;
   color: white;
   width: 157px;
@@ -17,14 +22,12 @@ const Container = styled.button`
   outline: none;
   border: 1px solid grey;
   border-radius: 10px;
-  font-family: "Montserrat-Light";
-  font-size: larger;
-  cursor: not-allowed;
-  &:hover {
-    background-color: white;
-    color: grey;
-    transition: all 0.2s;
-  }
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  cursor: default;
+  opacity: 0.85;
 `;
 
-export default Button;
+export default GreyButton;

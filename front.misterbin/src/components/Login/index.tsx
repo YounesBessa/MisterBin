@@ -6,32 +6,37 @@ import { getAdminUrl } from "../../utils/adminUrl";
 // and the ROLE_ADMIN role. This page only links to the API's login page.
 const Login: React.FC = () => {
   return (
-    <Biggcontainer>
-      <Container>
-        <AdminLink href={getAdminUrl()}>Se connecter à l'espace admin</AdminLink>
-      </Container>
-
-      <Container>
-        <Ptext>{data.LoginText}</Ptext>
-      </Container>
-
-      <Container>
-        <ImgDashboard src="/static/images/dashboard.PNG" alt="Dashboard" width={1020}/>
-      </Container>
-    </Biggcontainer>
+    <Page>
+      <h1>Espace administrateur</h1>
+      <Text>{data.LoginText}</Text>
+      <AdminLink href={getAdminUrl()}>Se connecter à l'espace admin</AdminLink>
+      <Screenshot
+        src="/static/images/admin.jpg"
+        alt="Liste des bennes dans l'espace admin"
+        width={1200}
+        height={750}
+        loading="lazy"
+      />
+    </Page>
   );
 };
 
-const Biggcontainer = styled.div`
+const Page = styled.main`
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px 0;
+  text-align: center;
+  h1 {
+    font-size: clamp(26px, 3vw, 36px);
+    margin: 0 0 16px;
+  }
 `;
 
-const ImgDashboard = styled.img`
-  border: 3px solid #eee;
-`;
-
-const Ptext = styled.div`
-  font-size: 18px;
-  margin: 0 200px;
+const Text = styled.p`
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 0 auto 28px;
 `;
 
 const AdminLink = styled.a`
@@ -41,19 +46,23 @@ const AdminLink = styled.a`
   color: white;
   border: 1px solid #008000;
   border-radius: 10px;
+  font-weight: 700;
   text-decoration: none;
+  transition: all 0.2s;
   &:hover {
     background-color: white;
     color: #008000;
-    transition: all 0.2s;
   }
 `;
 
-const Container = styled.div`
-  display: flex;
-  justify-content: center;
-  margin-top: 80px;
-  font-size: 24px;
+const Screenshot = styled.img`
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 48px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 4px 24px -6px rgba(0, 0, 0, 0.2);
 `;
 
 export default Login;

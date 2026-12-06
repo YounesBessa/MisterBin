@@ -1,7 +1,29 @@
-/* Project overrides on top of mapbox-gl/dist/mapbox-gl.css */
-.mapboxgl-map {
-  height: 400px !important;
+/* Project overrides on top of maplibre-gl/dist/maplibre-gl.css */
+.maplibregl-popup-content {
+  font-family: "Montserrat", sans-serif;
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
 }
-.mapboxgl-canvas {
-  height: 400px !important;
+.maplibregl-popup-content h2 {
+  font-size: 15px;
+  margin: 0 0 4px;
+  color: #008000;
+}
+.maplibregl-popup-content p {
+  margin: 0;
+  font-size: 13px;
+  color: #302225;
+}
+.maplibregl-popup-content .distance {
+  margin-top: 6px;
+  font-weight: 700;
+}
+.position-marker {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #1e6fd9;
+  border: 3px solid white;
+  box-shadow: 0 0 0 6px rgba(30, 111, 217, 0.25);
 }

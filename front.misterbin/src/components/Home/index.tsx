@@ -7,6 +7,7 @@ import Wave from "../Wave";
 import Image from "../Image";
 import Button from "../Button";
 import GreyButton from "../GreyButton";
+import { mapConfig } from "../../config";
 
 const Home: React.FC = () => {
   return (
@@ -14,10 +15,17 @@ const Home: React.FC = () => {
       <Body>
         <GreenContainer>
           <Featured>
-            <Title>
-              Trouvez la benne à verre la plus proche de chez vous avec
-              MisterBin
-            </Title>
+            <Intro>
+              <Title>
+                Trouvez la benne à verre la plus proche de chez vous avec
+                MisterBin
+              </Title>
+              <Lead>
+                Toutes les bennes à verre de {mapConfig.cityName} sur une carte,
+                d&apos;après les données ouvertes de la ville. Un clic pour
+                trouver la plus proche de vous.
+              </Lead>
+            </Intro>
             <FeaturedCard>
               <Recycle
                 src="/static/images/recycle.png"
@@ -53,12 +61,12 @@ const Home: React.FC = () => {
               <LeftCardContainer>
                 <BottomCard>
                   <CardTitle>PARIS</CardTitle>
-                  <GreyButton>A VENIR</GreyButton>
+                  <GreyButton>À VENIR</GreyButton>
                 </BottomCard>
               </LeftCardContainer>
               <CenterCardContainer>
                 <BottomCard>
-                  <CardTitle>TOULOUSE</CardTitle>
+                  <CardTitle>{mapConfig.cityName.toUpperCase()}</CardTitle>
                   <Link
                     to={{
                       pathname: "/map",
@@ -71,7 +79,7 @@ const Home: React.FC = () => {
               <RightCardContainer>
                 <BottomCard>
                   <CardTitle>LYON</CardTitle>
-                  <GreyButton>A VENIR</GreyButton>
+                  <GreyButton>À VENIR</GreyButton>
                 </BottomCard>
               </RightCardContainer>
             </CardWrapper>
@@ -89,10 +97,33 @@ const AppContainer = styled.div`
 
 const Body = styled.div``;
 
+const Intro = styled.div`
+  width: 38%;
+  margin-top: 90px;
+  text-align: center;
+  @media screen and (max-width: 840px) {
+    width: 100%;
+    margin-top: 40px;
+  }
+`;
+
+const Lead = styled.p`
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 0 auto;
+  max-width: 460px;
+`;
+
 const GreenContainer = styled.div`
   display: flex;
   justify-content: center;
   margin: 0 130px;
+  @media screen and (max-width: 1080px) {
+    margin: 0 32px;
+  }
+  @media screen and (max-width: 480px) {
+    margin: 0 20px;
+  }
 `;
 
 const WhiteContainer = styled.div`
@@ -115,17 +146,10 @@ const Featured = styled.div`
 `;
 
 const Title = styled.h1`
-  margin-top: 100px;
-  text-align: center;
-  width: 30%;
+  margin: 0 0 20px;
   font-weight: 400;
-  @media screen and (max-width: 375px) {
-    width: 70%;
-  }
-  @media screen and (max-width: 840px) {
-    width: 100%;
-    font-size: 30px;
-  }
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.25;
 `;
 
 const BottomWrapper = styled.div`
@@ -162,7 +186,8 @@ const SecondTitle = styled.h2`
   margin: 0px;
   padding: 0;
   height: fit-content;
-  font-size: 50px;
+  font-size: clamp(30px, 4vw, 50px);
+  padding: 0 20px;
   position: relative;
   z-index: 4;
   &::after {

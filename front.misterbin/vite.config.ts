@@ -12,7 +12,7 @@ export default defineConfig({
   },
   build: {
     outDir: "build",
-    // mapbox-gl alone is ~1.7 MB minified; it is already split into its own lazy chunk.
+    // maplibre-gl is ~1 MB minified; it is already split into its own lazy chunk.
     chunkSizeWarningLimit: 2000,
   },
   test: {
