@@ -1,0 +1,3 @@
+{"nhits": 1, "records": [
+  {"recordid": "c973d51664b49a2b3dbab981b451f03b4cb67cf6", "fields": {"id_cav": "v1-bin", "numero_voie": "12", "voie": "Rue Alsace-Lorraine", "code_postal": 31000, "commune": "Toulouse", "geo_point_2d": [43.6041, 1.4466]}, "geometry": {"type": "Point", "coordinates": [1.4466, 43.6041]}}
+]}

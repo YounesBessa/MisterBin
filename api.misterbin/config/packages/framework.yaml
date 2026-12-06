@@ -8,6 +8,17 @@ framework:
     # Note that the session will be started ONLY if you read or write from it.
     session: true
 
+    # Client IP behind a reverse proxy (login throttling and rate limits are per IP).
+    trusted_proxies: "%env(TRUSTED_PROXIES)%"
+    trusted_headers: ["x-forwarded-for", "x-forwarded-proto", "x-forwarded-host", "x-forwarded-port"]
+
+    rate_limiter:
+        # "Mot de passe oublié": 3 requests per e-mail + IP every 15 minutes.
+        password_reset:
+            policy: sliding_window
+            limit: 3
+            interval: "15 minutes"
+
 when@test:
     framework:
         test: true

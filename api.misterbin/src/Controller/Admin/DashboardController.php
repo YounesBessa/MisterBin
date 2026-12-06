@@ -19,6 +19,7 @@ class DashboardController extends AbstractDashboardController
 {
     public function __construct(
         #[Autowire('%env(FRONT_URL)%')] private string $frontUrl,
+        #[Autowire('%env(bool:APP_DEMO)%')] private bool $demo,
     ) {
     }
 
@@ -32,12 +33,13 @@ class DashboardController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('Api Misterbin');
+            ->setTitle($this->demo ? 'MisterBin <small class="badge badge-info">démo</small>' : 'MisterBin')
+            ->setFaviconPath(rtrim($this->frontUrl, '/').'/static/images/favicon/favicon.ico');
     }
 
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkTo(BinCrudController::class, 'Gestion des bennes', 'fas fa-map-marker-alt');
-        yield MenuItem::linkToUrl('Mister Bin', 'fas fa-wine-bottle', $this->frontUrl);
+        yield MenuItem::linkToUrl('Voir la carte', 'fas fa-map', rtrim($this->frontUrl, '/').'/map');
     }
 }

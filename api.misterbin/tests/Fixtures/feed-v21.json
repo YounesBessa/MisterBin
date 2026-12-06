@@ -1,0 +1,7 @@
+[
+  {"id_cav": "known-moved", "numero_voie": "0007", "voie": "RUE THERESE AVONDO", "code_postal": 31200, "commune": "Toulouse", "etat_fonctionnement": "Mis en service", "geo_point_2d": {"lon": 1.4507877, "lat": 43.647547}},
+  {"id_cav": "known-same", "numero_voie": "4", "voie": "Place Antonin Froidure", "code_postal": 31200, "commune": "Toulouse", "etat_fonctionnement": "Mis en service", "geo_point_2d": {"lon": 1.449856, "lat": 43.629088}},
+  {"id_cav": "brand-new", "numero_voie": "NNNN", "voie": "Rue de Gaillac", "code_postal": 31500, "commune": "Toulouse", "etat_fonctionnement": "Mis en service", "geo_point_2d": {"lon": 1.47, "lat": 43.61}},
+  {"id_cav": "broken", "numero_voie": "1", "voie": "Allée Jean Jaurès", "code_postal": 31000, "commune": "Toulouse", "etat_fonctionnement": "Hors service", "geo_point_2d": {"lon": 1.45, "lat": 43.60}},
+  {"id_cav": "no-coordinates", "voie": "Rue sans point", "commune": "Toulouse"}
+]

@@ -1,0 +1,9 @@
+vendor
+var
+.env.local
+.env.*.local
+.phpunit.cache
+phpunit.xml
+tests
+config/reference.php
+config/schema.json

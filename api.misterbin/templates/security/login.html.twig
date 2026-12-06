@@ -1,0 +1,11 @@
+{# EasyAdmin login page, plus a demo notice. Rendered by SecurityController::login(). #}
+{% extends '@EasyAdmin/page/login.html.twig' %}
+
+{% block login_form_footer %}
+    {% if demo %}
+        <div class="alert alert-info mt-3 mb-0" role="note">
+            Démo : connectez-vous avec <strong>{{ demo_email }}</strong> / <strong>{{ demo_password }}</strong>.
+            Les données sont réinitialisées chaque nuit.
+        </div>
+    {% endif %}
+{% endblock %}
