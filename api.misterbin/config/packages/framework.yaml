@@ -2,7 +2,7 @@
 framework:
     secret: '%env(APP_SECRET)%'
 
-    # Session-based CSRF tokens (login and registration forms), as before the upgrade.
+    # Session-based CSRF tokens (login form, bin import form).
     csrf_protection: true
 
     # Note that the session will be started ONLY if you read or write from it.

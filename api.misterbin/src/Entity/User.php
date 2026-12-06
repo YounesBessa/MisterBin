@@ -100,6 +100,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
+    /**
+     * Required by UserInterface in Symfony 7.x (removed in 8.0). No plain password is stored on the entity.
+     */
+    #[\Deprecated]
+    public function eraseCredentials(): void
+    {
+    }
+
     public function isVerified(): bool
     {
         return $this->isVerified;

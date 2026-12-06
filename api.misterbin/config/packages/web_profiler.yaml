@@ -1,15 +1,13 @@
-# yaml-language-server: $schema=../schema.json
 when@dev:
     web_profiler:
         toolbar: true
 
     framework:
         profiler:
-            excluded_paths:
-                - '^/\.well-known/'
-                - '^/favicon\.ico$'
+            collect_serializer_data: true
 
 when@test:
     framework:
         profiler:
             collect: false
+            collect_serializer_data: true
