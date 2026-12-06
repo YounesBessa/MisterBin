@@ -1,0 +1,8 @@
+{# Global action of the Bin list: POST /updateBin with a CSRF token. #}
+<form action="{{ path('updateBin') }}" method="post" class="d-inline">
+    <input type="hidden" name="_token" value="{{ csrf_token('update-bin') }}">
+    <button type="submit" class="btn btn-secondary">
+        <twig:ea:Icon name="{{ action.icon }}" class="btn-icon" />
+        <span class="btn-label">{{ action.label|trans }}</span>
+    </button>
+</form>

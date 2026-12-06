@@ -1,56 +1,14 @@
-// import styled from "styled-components";
-
-// const input = document.querySelector('#login')
-
-// const Login: React.FC = () => {
-
-//     return(
-//       <Container>
-//         <form>
-//           <label>
-//             Mot de passe : 
-//           </label>
-//             <input type="text" name="name" id="login" />
-//           <input type="submit" value="Envoyer" />
-//         </form>
-//       </Container>
-//     );
-// };
-
-// const Container = styled.div``;
-
-// export default Login;
-
 import styled from "styled-components";
-import React from "react";
 import data from "../../data.json";
+import { getAdminUrl } from "../../utils/adminUrl";
 
+// The admin area lives on the API (EasyAdmin) and is protected there by a login form
+// and the ROLE_ADMIN role. This page only links to the API's login page.
 const Login: React.FC = () => {
-
-  const [buttonActive, setButtonActive] = React.useState<boolean>(false);
-
-  const handleInputChange = React.useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-    event.preventDefault();
-
-    const comparisonString = '667';
-    const { value } = event.target;
-
-    if (value === comparisonString) {
-      // NOTE: this is not real authentication, the code is checked client-side and the
-      // EasyAdmin dashboard itself is not protected by the API (see README).
-      window.location.href = `${import.meta.env.VITE_API_PATH}/admincGAJygygzuApWLGGnuRSmyxRxQbRjgQPrvBiXrsEBXzjPSJaqDAGLbGVxfuyVRcT`;
-      // setButtonActive(true);
-    }else{
-      // setButtonActive(false);
-    }
-  }, []);
-
   return (
     <Biggcontainer>
       <Container>
-        <Label>Connecter vous sur l'espace d'admin </Label>
-        <Input type="password" onChange={handleInputChange}></Input>
-        {/* {buttonActive ? <a href="http://127.0.0.1:8000/admin"></a> : <a>un autre bouton</a>} */}
+        <AdminLink href={getAdminUrl()}>Se connecter à l'espace admin</AdminLink>
       </Container>
 
       <Container>
@@ -71,18 +29,24 @@ const ImgDashboard = styled.img`
   border: 3px solid #eee;
 `;
 
-
 const Ptext = styled.div`
   font-size: 18px;
   margin: 0 200px;
-`; 
-
-const Input = styled.input`
-  width: 300px;
 `;
 
-const Label = styled.label`
-  margin-right: 10px;
+const AdminLink = styled.a`
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #008000;
+  color: white;
+  border: 1px solid #008000;
+  border-radius: 10px;
+  text-decoration: none;
+  &:hover {
+    background-color: white;
+    color: #008000;
+    transition: all 0.2s;
+  }
 `;
 
 const Container = styled.div`
@@ -91,13 +55,5 @@ const Container = styled.div`
   margin-top: 80px;
   font-size: 24px;
 `;
-
-const Textcontainer = styled.div`
-  display: flex;
-  justify-content: center;
-  margin-top: 80px;
-  font-size: 24px;
-`;
-
 
 export default Login;

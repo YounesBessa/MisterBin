@@ -1,10 +1,11 @@
 nelmio_cors:
+    # No CORS headers by default: the admin area and the login form are same-origin only.
     defaults:
         origin_regex: true
-        allow_origin: ['%env(CORS_ALLOW_ORIGIN)%']
-        allow_methods: ['GET', 'OPTIONS', 'POST', 'PUT', 'PATCH', 'DELETE']
-        allow_headers: ['Content-Type', 'Authorization']
-        expose_headers: ['Link']
-        max_age: 3600
     paths:
-        '^/': null
+        # The only cross-origin endpoint: the React front reads the bins with a simple GET.
+        '^/getAllBin$':
+            allow_origin: ['%env(CORS_ALLOW_ORIGIN)%']
+            allow_methods: ['GET', 'OPTIONS']
+            allow_headers: ['Content-Type']
+            max_age: 3600

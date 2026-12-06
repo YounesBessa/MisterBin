@@ -16,6 +16,7 @@ Fill in `.env`:
 | --- | --- |
 | `VITE_API_PATH` | Base URL of the Symfony API, without a trailing slash (default `http://127.0.0.1:8000`) |
 | `VITE_ACCESS_TOKEN_MAPBOX` | Public Mapbox access token (`pk.…`) |
+| `VITE_ADMIN_URL` | Optional. Admin login page of the API that the `/login` page links to (default `${VITE_API_PATH}/login`) |
 
 Real environment variables win over `.env`, for example `VITE_API_PATH=http://127.0.0.1:8120 npm run dev`.
 
@@ -35,4 +36,4 @@ Real environment variables win over `.env`, for example `VITE_API_PATH=http://12
 | --- | --- |
 | `/` | Home page and city list |
 | `/map` | Mapbox map with the glass bins from `GET /getAllBin` (loaded on demand, mapbox-gl is large) |
-| `/login` | "Admin" page (client-side code check, see the main README) |
+| `/login` | "Admin" page: a link to the API's login page (`VITE_ADMIN_URL`). The admin itself is protected by the API (login + `ROLE_ADMIN`), see "Security" in the main README |

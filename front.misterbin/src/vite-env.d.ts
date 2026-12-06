@@ -5,6 +5,8 @@ interface ImportMetaEnv {
   readonly VITE_API_PATH: string;
   /** Public Mapbox access token (pk.*). */
   readonly VITE_ACCESS_TOKEN_MAPBOX: string;
+  /** Optional: admin login page of the API (defaults to `${VITE_API_PATH}/login`). */
+  readonly VITE_ADMIN_URL?: string;
 }
 
 interface ImportMeta {
