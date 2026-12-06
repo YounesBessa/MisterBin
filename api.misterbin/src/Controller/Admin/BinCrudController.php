@@ -7,6 +7,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\NumberField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
@@ -21,10 +22,20 @@ class BinCrudController extends AbstractCrudController
         return Bin::class;
     }
 
+    public function configureCrud(Crud $crud): Crud
+    {
+        return $crud
+            ->setEntityLabelInSingular('Benne')
+            ->setEntityLabelInPlural('Bennes à verre')
+            ->setSearchFields(['adress', 'Name'])
+            ->setDefaultSort(['id' => 'ASC'])
+            ->setPaginatorPageSize(20);
+    }
+
     public function configureActions(Actions $actions): Actions
     {
         // POST /updateBin with a CSRF token (see templates/admin/update_bin_action.html.twig).
-        $updateBin = Action::new('updateBin', 'Importer les bennes (open data)', 'fas fa-download')
+        $updateBin = Action::new('updateBin', 'Synchroniser avec l\'open data', 'fas fa-rotate')
             ->linkToRoute('updateBin')
             ->renderAsForm()
             ->setTemplatePath('admin/update_bin_action.html.twig')
@@ -35,14 +46,20 @@ class BinCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
-        // Same fields as the EasyAdmin defaults, but lat/lon keep 8 decimals: with the default
-        // number field (3 decimals) saving the edit form rounded the coordinates.
+        // lat/lon keep 8 decimals: with the default number field (3 decimals) saving the edit
+        // form rounded the coordinates.
         return [
             IdField::new('id')->hideOnForm(),
-            TextField::new('Name'),
-            TextareaField::new('adress')->hideOnIndex(),
-            NumberField::new('lat')->setNumDecimals(8),
-            NumberField::new('lon')->setNumDecimals(8),
+            TextareaField::new('adress', 'Adresse')->renderAsHtml(false),
+            NumberField::new('lat', 'Latitude')->setNumDecimals(8),
+            NumberField::new('lon', 'Longitude')->setNumDecimals(8),
+            TextField::new('Name', 'Identifiant')
+                ->setHelp('Pour une benne importée : son identifiant open data (id_cav).')
+                ->hideOnIndex(),
+            BooleanField::new('imported', 'Open data')
+                ->renderAsSwitch(false)
+                ->hideOnForm()
+                ->setHelp('Les bennes importées sont mises à jour ou supprimées par la synchronisation ; celles ajoutées à la main ne sont jamais touchées.'),
         ];
     }
 }

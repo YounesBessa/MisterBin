@@ -7,6 +7,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: BinRepository::class)]
+#[ORM\Index(name: 'idx_bin_imported_name', columns: ['imported', 'name'])]
 class Bin
 {
     #[ORM\Id]
@@ -14,6 +15,10 @@ class Bin
     #[ORM\Column(type: Types::INTEGER)]
     private $id;
 
+    /**
+     * For imported bins: the open-data identifier (id_cav), used to match records between two
+     * imports. For bins added in the admin: any label.
+     */
     #[ORM\Column(type: Types::STRING, length: 255)]
     private $Name;
 
@@ -25,6 +30,13 @@ class Bin
 
     #[ORM\Column(type: Types::FLOAT)]
     private $lon;
+
+    /**
+     * True when the bin comes from the open-data import. Only imported bins are updated or
+     * removed by the next import; bins added by hand in the admin are never touched by it.
+     */
+    #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
+    private bool $imported = false;
 
     public function getId(): ?int
     {
@@ -77,6 +89,18 @@ class Bin
     public function setLon(string $lon): self
     {
         $this->lon = (float) $lon;
+
+        return $this;
+    }
+
+    public function isImported(): bool
+    {
+        return $this->imported;
+    }
+
+    public function setImported(bool $imported): self
+    {
+        $this->imported = $imported;
 
         return $this;
     }

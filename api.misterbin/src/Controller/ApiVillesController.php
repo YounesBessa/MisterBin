@@ -2,40 +2,35 @@
 
 namespace App\Controller;
 
+use App\Entity\Bin;
 use App\Repository\BinRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Serializer\Encoder\JsonEncoder;
-use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
-use Symfony\Component\Serializer\Normalizer\ObjectNormalizer;
-use Symfony\Component\Serializer\Serializer;
 
 class ApiVillesController extends AbstractController
 {
-    private Serializer $serializer;
-
-    public function __construct()
-    {
-        $defaultContext = [
-            AbstractNormalizer::CIRCULAR_REFERENCE_HANDLER => function ($object, $format, $context) {
-                return $object->getNom();
-            },
-        ];
-        $normalizer = new ObjectNormalizer(defaultContext: $defaultContext);
-        $this->serializer = new Serializer([$normalizer], [new JsonEncoder()]);
-    }
-
+    /**
+     * All bins, public (the React map reads it; CORS is allowed for this route only).
+     * The payload is the historical one: [{"id":1,"Name":"…","adress":"…","lat":"43.6","lon":"1.4"}]
+     * (the "Name" key and lat/lon as strings are kept for compatibility).
+     */
     #[Route('/getAllBin', name: 'getAllBin', methods: ['GET'])]
     public function getAllBin(BinRepository $binRepository): Response
     {
-        $data = $binRepository->findAll();
-        $content = $this->serializer->serialize($data, 'json', ['json_encode_options' => JSON_UNESCAPED_SLASHES]);
+        $bins = array_map(static fn (Bin $bin) => [
+            'id' => $bin->getId(),
+            'Name' => $bin->getName(),
+            'adress' => $bin->getAdress(),
+            'lat' => $bin->getLat(),
+            'lon' => $bin->getLon(),
+        ], $binRepository->findBy([], ['id' => 'ASC']));
 
-        $response = new Response();
-        $response->setContent($content);
-        $response->setStatusCode(Response::HTTP_OK);
-        $response->headers->set('Content-Type', 'application/json');
+        $response = new JsonResponse($bins);
+        $response->setEncodingOptions(\JSON_UNESCAPED_SLASHES);
+        // The data changes at most once a day (open-data import): let browsers cache it briefly.
+        $response->setPublic()->setMaxAge(300);
 
         return $response;
     }
