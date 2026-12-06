@@ -4,7 +4,7 @@ WORKDIR /app
 COPY composer.json composer.lock symfony.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction --ignore-platform-reqs
 
-FROM php:8.4-apache
+FROM php:8.6-apache
 RUN apt-get update \
  && apt-get install -y --no-install-recommends libicu-dev \
  && docker-php-ext-install intl pdo_mysql opcache \
