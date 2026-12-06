@@ -13,6 +13,6 @@ ARG VITE_MAP_ZOOM=11
 ARG VITE_MAP_STYLE_URL=https://tiles.openfreemap.org/styles/positron
 RUN npm run build
 
-FROM nginx:1.29-alpine
+FROM nginx:1.31-alpine
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/build /usr/share/nginx/html
