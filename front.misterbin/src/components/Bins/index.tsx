@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import styled from "styled-components";
 import { getAllBins } from "../../stores/bin";
-import { Bin } from "../../types/bin";
+import type { Bin } from "../../types/bin";
 import Map from "../Map/index";
 
 const Bins: React.FC = () => {

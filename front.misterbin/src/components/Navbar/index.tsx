@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 
 const Navbar: React.FC = () => {
   return (
@@ -59,7 +59,7 @@ const Link = styled(NavLink)`
   align-items: center;
   text-decoration: none;
   margin-left: 25px;
-  :hover {
+  &:hover {
     text-decoration: underline;
   }
   @media screen and (min-width: 1224px) {

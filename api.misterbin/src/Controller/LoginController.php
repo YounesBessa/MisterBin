@@ -4,31 +4,25 @@ namespace App\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 class LoginController extends AbstractController
 {
-    /**
-     * @Route("/login", name="login")
-     */
-    // public function index(): Response
-    // {
-    //     return $this->render('login/index.html.twig', [
-    //         'controller_name' => 'LoginController',
-    //     ]);
-    // }
-   public function index(AuthenticationUtils $authenticationUtils): Response
+    // NOTE: this route and SecurityController::login() ("app_login") share the /login path.
+    // This one is registered first, so it is the one that answers GET /login.
+    #[Route('/login', name: 'login')]
+    public function index(AuthenticationUtils $authenticationUtils): Response
     {
-         // get the login error if there is one
-         $error = $authenticationUtils->getLastAuthenticationError();
+        // get the login error if there is one
+        $error = $authenticationUtils->getLastAuthenticationError();
 
-         // last username entered by the user
-         $lastUsername = $authenticationUtils->getLastUsername();
+        // last username entered by the user
+        $lastUsername = $authenticationUtils->getLastUsername();
 
-         return $this->render('login/index.html.twig', [
-             'last_username' => $lastUsername,
-             'error'         => $error,
-          ]);
-      }
+        return $this->render('login/index.html.twig', [
+            'last_username' => $lastUsername,
+            'error' => $error,
+        ]);
+    }
 }

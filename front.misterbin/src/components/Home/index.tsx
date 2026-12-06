@@ -1,5 +1,5 @@
 import React from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink } from "react-router";
 import styled from "styled-components";
 import FeaturedCard from "../FeaturedCard";
 import Card from "../Card";
@@ -165,7 +165,7 @@ const SecondTitle = styled.h2`
   font-size: 50px;
   position: relative;
   z-index: 4;
-  ::after {
+  &::after {
     position: absolute;
     content: "";
     width: 480px;
@@ -175,7 +175,7 @@ const SecondTitle = styled.h2`
     left: 54%;
   }
   @media screen and (max-width: 1080px) {
-    ::after {
+    &::after {
       display: none;
     }
   }
@@ -200,7 +200,7 @@ const CardWrapper = styled.div`
 
 const LeftCardContainer = styled.div`
   position: relative;
-  ::before {
+  &::before {
     position: absolute;
     content: "";
     width: 180px;
@@ -210,7 +210,7 @@ const LeftCardContainer = styled.div`
     border-radius: 50%;
     top: -40px;
   }
-  ::after {
+  &::after {
     position: absolute;
     content: "";
     width: 120px;
@@ -226,10 +226,10 @@ const LeftCardContainer = styled.div`
     right: 20px;
   }
   @media screen and (max-width: 1080px) {
-    ::before {
+    &::before {
       display: none;
     }
-    ::after {
+    &::after {
       display: none;
     }
   }
@@ -237,7 +237,7 @@ const LeftCardContainer = styled.div`
 
 const CenterCardContainer = styled.div`
   position: relative;
-  ::before {
+  &::before {
     position: absolute;
     content: "";
     width: 180px;
@@ -248,7 +248,7 @@ const CenterCardContainer = styled.div`
     top: -40px;
     right: 90px;
   }
-  ::after {
+  &::after {
     position: absolute;
     content: "";
     width: 180px;
@@ -264,10 +264,10 @@ const CenterCardContainer = styled.div`
     right: 90px;
   }
   @media screen and (max-width: 1080px) {
-    ::before {
+    &::before {
       display: none;
     }
-    ::after {
+    &::after {
       display: none;
     }
   }
@@ -275,7 +275,7 @@ const CenterCardContainer = styled.div`
 
 const RightCardContainer = styled.div`
   position: relative;
-  ::before {
+  &::before {
     position: absolute;
     content: "";
     width: 150px;
@@ -286,7 +286,7 @@ const RightCardContainer = styled.div`
     top: -40px;
     right: 20px;
   }
-  ::after {
+  &::after {
     position: absolute;
     content: "";
     width: 180px;
@@ -303,10 +303,10 @@ const RightCardContainer = styled.div`
   }
 
   @media screen and (max-width: 1080px) {
-    ::before {
+    &::before {
       display: none;
     }
-    ::after {
+    &::after {
       display: none;
     }
   }

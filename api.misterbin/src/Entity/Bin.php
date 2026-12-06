@@ -3,38 +3,27 @@
 namespace App\Entity;
 
 use App\Repository\BinRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * @ORM\Entity(repositoryClass=BinRepository::class)
- */
+#[ORM\Entity(repositoryClass: BinRepository::class)]
 class Bin
 {
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     */
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: Types::INTEGER)]
     private $id;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     */
+    #[ORM\Column(type: Types::STRING, length: 255)]
     private $Name;
 
-    /**
-     * @ORM\Column(type="text")
-     */
+    #[ORM\Column(type: Types::TEXT)]
     private $adress;
 
-    /**
-     * @ORM\Column(type="float")
-     */
+    #[ORM\Column(type: Types::FLOAT)]
     private $lat;
 
-    /**
-     * @ORM\Column(type="float")
-     */
+    #[ORM\Column(type: Types::FLOAT)]
     private $lon;
 
     public function getId(): ?int
@@ -66,26 +55,28 @@ class Bin
         return $this;
     }
 
+    // lat/lon are stored as floats but exposed as strings: /getAllBin has
+    // always returned them as JSON strings ("lat":"43.6047") and the front relies on that payload.
     public function getLat(): ?string
     {
-        return $this->lat;
+        return null === $this->lat ? null : (string) $this->lat;
     }
 
     public function setLat(string $lat): self
     {
-        $this->lat = $lat;
+        $this->lat = (float) $lat;
 
         return $this;
     }
 
     public function getLon(): ?string
     {
-        return $this->lon;
+        return null === $this->lon ? null : (string) $this->lon;
     }
 
     public function setLon(string $lon): self
     {
-        $this->lon = $lon;
+        $this->lon = (float) $lon;
 
         return $this;
     }

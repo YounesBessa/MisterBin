@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useEffect, useRef, useState } from "react";
 import styled from "styled-components";
-import { Bin } from "../../types/bin";
+import type { Bin } from "../../types/bin";
 import mapboxgl from "mapbox-gl";
-import "../../style/mapbox-gl.css";
+import "mapbox-gl/dist/mapbox-gl.css";
+import "../../style/map.css";
 import Wave from "../Wave";
 
-//@ts-ignores
-mapboxgl.accessToken = process.env.REACT_APP_ACCESS_TOKEN_MAPBOX;
+mapboxgl.accessToken = import.meta.env.VITE_ACCESS_TOKEN_MAPBOX;
 
 type Props = {
   data: Bin[];
@@ -18,20 +18,16 @@ const Map: React.FC<Props> = ({ data }: Props) => {
   const [currentPositionMarker, setCurrentPositionMarker] =
     useState<mapboxgl.Marker | null>(null);
 
-  const mapContainer = useRef(null);
+  const mapContainer = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const nodeMap = mapContainer.current;
     if (typeof window === "undefined" || nodeMap === null) return;
 
-    //@ts-ignore
     const currentMap = new mapboxgl.Map({
-      //@ts-ignore
       container: nodeMap,
       style: "mapbox://styles/mapbox/light-v10",
-      //@ts-ignore
       center: [1.4573, 43.6469],
-      //@ts-ignore
       zoom: 9,
     });
 
@@ -121,7 +117,7 @@ const BtnCurrentPosition = styled.button`
   background-color: #6ede8a;
   transition: all 0.3s;
 
-  ::after {
+  &::after {
     width: 128px;
     height: 48px;
     position: absolute;
@@ -132,9 +128,9 @@ const BtnCurrentPosition = styled.button`
     transition: all 0.3s;
   }
 
-  :hover {
+  &:hover {
     cursor: pointer;
-    ::after {
+    &::after {
       top: 0px;
       left: 0px;
     }

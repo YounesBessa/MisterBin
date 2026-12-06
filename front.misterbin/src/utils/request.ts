@@ -1,8 +1,8 @@
-import { ApiRequestConfig, ApiResponse } from "../types/api";
+import type { ApiRequestConfig, ApiResponse } from "../types/api";
 import axios from "axios";
 
 const createApiUrl = (url: string): string => {
-  return `${process.env.REACT_APP_API_PATH}${url}`;
+  return `${import.meta.env.VITE_API_PATH}${url}`;
 };
 
 export const request = async <T>(

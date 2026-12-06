@@ -1,0 +1,7 @@
+/* Project overrides on top of mapbox-gl/dist/mapbox-gl.css */
+.mapboxgl-map {
+  height: 400px !important;
+}
+.mapboxgl-canvas {
+  height: 400px !important;
+}

@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import styled from "styled-components";
 
 type Props = {
@@ -20,7 +20,7 @@ const Container = styled.button`
   font-family: "Montserrat-Light";
   font-size: larger;
   cursor: pointer;
-  :hover {
+  &:hover {
     background-color: white;
     color: #008000;
     transition: all 0.2s;

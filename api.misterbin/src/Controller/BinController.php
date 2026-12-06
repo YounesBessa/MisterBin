@@ -4,48 +4,34 @@ namespace App\Controller;
 
 use App\Entity\Bin;
 use App\Repository\BinRepository;
-use Doctrine\Persistence\ObjectManager;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Component\HttpClient\HttpClient;
-use Symfony\Component\Serializer\Serializer;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
-use Symfony\Component\Serializer\Encoder\JsonEncoder;
-use Symfony\Component\Serializer\Normalizer\ObjectNormalizer;
-use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Serializer\Encoder\JsonEncoder;
+use Symfony\Component\Serializer\Normalizer\AbstractNormalizer;
+use Symfony\Component\Serializer\Normalizer\ObjectNormalizer;
+use Symfony\Component\Serializer\Serializer;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class BinController extends AbstractController
 {
+    private Serializer $serializer;
 
-    /**
-     * @Serializer
-     */
-    private $serializer;
-
-    /**
-     * @var ObjectManager
-     */
-    private $manager;
-
-    public function __construct(EntityManagerInterface $em)
+    public function __construct()
     {
-        $encoder = new JsonEncoder();
         $defaultContext = [
             AbstractNormalizer::CIRCULAR_REFERENCE_HANDLER => function ($object, $format, $context) {
                 return $object->getNom();
             },
         ];
-        $normalizer = new ObjectNormalizer(null, null, null, null, null, null, $defaultContext);
-        $this->serializer = new Serializer([$normalizer], [$encoder]);
-        $this->entityManager = $em;
+        $normalizer = new ObjectNormalizer(defaultContext: $defaultContext);
+        $this->serializer = new Serializer([$normalizer], [new JsonEncoder()]);
     }
 
     #[Route('/updateBin', name: 'updateBin', methods: ['GET'])]
-    public function updateBin(EntityManagerInterface $manager, BinRepository $binRepository): Response
+    public function updateBin(EntityManagerInterface $manager, BinRepository $binRepository, HttpClientInterface $httpClient): Response
     {
-
-        $httpClient = HttpClient::create();
         $raw = $httpClient->request('GET', 'https://data.toulouse-metropole.fr/api/records/1.0/search/?dataset=points-dapport-volontaire-dechets-et-moyens-techniques&q=&lang=fr&rows=10000&refine.flux=R%C3%A9cup%27verre');
         $jsonAPI = json_decode($raw->getContent(), true);
         $content = $jsonAPI['records'];

@@ -23,10 +23,9 @@
 
 import styled from "styled-components";
 import React from "react";
+import data from "../../data.json";
 
 const Login: React.FC = () => {
-
-  const data = require('./../../data.json');
 
   const [buttonActive, setButtonActive] = React.useState<boolean>(false);
 
@@ -39,7 +38,7 @@ const Login: React.FC = () => {
     if (value === comparisonString) {
       // NOTE: this is not real authentication, the code is checked client-side and the
       // EasyAdmin dashboard itself is not protected by the API (see README).
-      window.location.href = `${process.env.REACT_APP_API_PATH}/admincGAJygygzuApWLGGnuRSmyxRxQbRjgQPrvBiXrsEBXzjPSJaqDAGLbGVxfuyVRcT`;
+      window.location.href = `${import.meta.env.VITE_API_PATH}/admincGAJygygzuApWLGGnuRSmyxRxQbRjgQPrvBiXrsEBXzjPSJaqDAGLbGVxfuyVRcT`;
       // setButtonActive(true);
     }else{
       // setButtonActive(false);

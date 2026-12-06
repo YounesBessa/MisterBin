@@ -1,4 +1,4 @@
-import { Bin } from "../types/bin";
+import type { Bin } from "../types/bin";
 import { request } from "../utils/request";
 
 const getAllBins = async () =>

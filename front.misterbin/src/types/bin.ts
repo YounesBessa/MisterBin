@@ -1,7 +1,7 @@
 export type Bin = {
   id: number;
   Name: string;
-  adress: String;
+  adress: string;
   lat: number;
   lon: number;
 };
