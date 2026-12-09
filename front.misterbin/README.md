@@ -5,7 +5,7 @@ React 19 + TypeScript single-page app, built with [Vite](https://vite.dev/). See
 ## Setup
 
 ```bash
-nvm use            # Node 24 (see .nvmrc)
+nvm use            # Node 26 (see .nvmrc)
 cp .env.example .env
 npm ci
 ```

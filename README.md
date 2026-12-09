@@ -54,7 +54,7 @@ php -S 127.0.0.1:8000 -t public
 php bin/phpunit                                     # functional tests, on SQLite
 ```
 
-Front (Node 24):
+Front (Node 26):
 
 ```bash
 cd front.misterbin
