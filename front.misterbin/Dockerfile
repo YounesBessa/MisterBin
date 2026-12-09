@@ -1,6 +1,6 @@
 # Static build of the React front, served by nginx. Used by ../compose.demo.yaml.
 # The VITE_* values are inlined at build time (pass them as build args).
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
