@@ -5,9 +5,11 @@ COPY composer.json composer.lock symfony.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction --ignore-platform-reqs
 
 FROM php:8.4-apache
+# OPcache is built into PHP 8.5+ (installing it there fails), so only install it on older versions.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends libicu-dev \
- && docker-php-ext-install intl pdo_mysql opcache \
+ && docker-php-ext-install intl pdo_mysql \
+ && if php -r 'exit(PHP_VERSION_ID < 80500 ? 0 : 1);'; then docker-php-ext-install opcache; fi \
  && rm -rf /var/lib/apt/lists/*
 COPY docker/php.ini /usr/local/etc/php/conf.d/misterbin.ini
 COPY docker/vhost.conf /etc/apache2/sites-available/000-default.conf
