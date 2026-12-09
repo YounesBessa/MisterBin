@@ -1,0 +1,90 @@
+name: Checks
+
+# Commits containing "[skip ci]" are skipped natively by GitHub Actions.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  front:
+    name: Front (type-check, tests, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: front.misterbin
+    steps:
+      - name: Checkout Project
+        uses: actions/checkout@v7
+      - name: Use Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: front.misterbin/package-lock.json
+      - name: Add problem matchers
+        run: echo "::add-matcher::.github/problemMatchers/tsc.json"
+        working-directory: .
+      - name: Install Dependencies
+        run: npm ci
+      - name: Type-check
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Audit production dependencies
+        run: npm audit --omit=dev
+
+  api:
+    name: API (tests, audit)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api.misterbin
+    steps:
+      - name: Checkout Project
+        uses: actions/checkout@v7
+      - name: Use PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: intl, pdo_sqlite, pdo_mysql
+          tools: composer:v2
+      - name: Install Dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Validate composer.json, the container, Twig/YAML and the Doctrine mapping
+        run: |
+          composer validate --no-check-publish
+          php bin/console lint:container
+          php bin/console lint:twig templates
+          php bin/console lint:yaml config
+          php bin/console doctrine:schema:validate --skip-sync
+      # SQLite database (api.misterbin/.env.test)
+      - name: Functional tests
+        run: php bin/phpunit
+      - name: Composer audit
+        run: composer audit
+
+  docker:
+    name: Docker images
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Project
+        uses: actions/checkout@v7
+      # compose.demo.yaml requires these variables; placeholder values are enough to build the images.
+      - name: Build the demo stack
+        run: docker compose -f compose.demo.yaml build
+        env:
+          APP_SECRET: ci-build-only
+          DB_PASSWORD: ci-build-only
+          DB_ROOT_PASSWORD: ci-build-only
