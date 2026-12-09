@@ -7,7 +7,7 @@ name: misterbin-demo
 
 services:
   db:
-    image: mariadb:11.8
+    image: mariadb:12.3
     environment:
       MARIADB_DATABASE: misterbin
       MARIADB_USER: misterbin
@@ -30,7 +30,7 @@ services:
       APP_ENV: prod
       APP_SECRET: ${APP_SECRET:?set APP_SECRET in .env}
       APP_DEMO: ${APP_DEMO:-1}
-      DATABASE_URL: mysql://misterbin:${DB_PASSWORD}@db:3306/misterbin?serverVersion=11.8.0-MariaDB&charset=utf8mb4
+      DATABASE_URL: mysql://misterbin:${DB_PASSWORD}@db:3306/misterbin?serverVersion=12.3.4-MariaDB&charset=utf8mb4
       CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-^https?://(localhost|127\.0\.0\.1)(:[0-9]+)?$}
       FRONT_URL: ${FRONT_URL:-http://localhost:4271}
       DEFAULT_URI: ${API_URL:-http://localhost:4270}
