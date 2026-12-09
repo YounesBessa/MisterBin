@@ -2,7 +2,7 @@
 
 A web map of Toulouse's glass recycling bins ("bennes à verre"), built from the city's open data, that finds the bin nearest to you in one click.
 
-<!-- DEMO: https://... -->
+**Live demo:** https://misterbin.demo.younesbessa.com (admin: https://misterbin-api.demo.younesbessa.com/login, demo account in “Run it locally”, data resets nightly)
 
 ![Map of the glass bins with the nearest bin popup](docs/screenshots/main.png)
 
